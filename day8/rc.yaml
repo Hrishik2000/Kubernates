@@ -1,0 +1,20 @@
+# Replica controller / set
+
+apiVersion: v1
+#kind: ReplicationController  OLD version
+kind: ReplicationSet
+metadata:
+  name: nginx-rc
+  labels:
+    env: demo
+spec:
+  template:
+    metadata:
+      labels:
+        env: demo
+      name: nginx
+    spec:
+      containers:
+      - image: nginx
+        name: nginx
+  replicas: 3
